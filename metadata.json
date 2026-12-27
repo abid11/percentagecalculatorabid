@@ -1,0 +1,6 @@
+{
+  "name": "Percentage Calculator — Calculate Percentages Online Free",
+  "description": "Free online percentage calculator with five modes, exact formulas, step-by-step solutions, visual bars, calculation history, and practical guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
