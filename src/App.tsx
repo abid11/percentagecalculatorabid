@@ -22,8 +22,8 @@ function parseModeFromSearch(search: string): CalculatorMode {
   return 'percent-of';
 }
 
-export default function App() {
-  const { path, search, navigate } = useRouter();
+export default function App({ initialPath }: { initialPath?: string } = {}) {
+  const { path, search, navigate } = useRouter(initialPath);
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   const initialMode = useMemo(() => parseModeFromSearch(search), [search]);

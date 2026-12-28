@@ -6,12 +6,16 @@ function normalizePath(pathname: string): string {
   return cleaned || '/';
 }
 
-export function useRouter() {
+export function useRouter(initialPath?: string) {
   const [path, setPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
+    initialPath !== undefined
+      ? normalizePath(initialPath)
+      : typeof window !== 'undefined'
+        ? normalizePath(window.location.pathname)
+        : '/'
   );
   const [search, setSearch] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.search : ''
+    initialPath !== undefined ? '' : typeof window !== 'undefined' ? window.location.search : ''
   );
 
   useEffect(() => {
